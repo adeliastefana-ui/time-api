@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Время на сервере</title>
+<style>
+body{background:#102236;color:white;font:18px Arial;margin:0;display:grid;min-height:100vh;place-items:center}
+main{width:min(90%,650px)}h1{font-size:23px;font-weight:400}
+strong{font-size:clamp(23px,5vw,47px)}button{background:#9df2cf;color:#102236;font:inherit;border:0;border-radius:32px;padding:14px 22px;cursor:pointer}
+a{color:#9df2cf;margin-right:24px}nav{margin-top:42px;border-top:1px solid #567;padding-top:22px}
+</style><main><h1>Москва · время на момент запроса</h1>
+<strong id="city" aria-live="polite">Загрузка…</strong><p id="utc"></p>
+<button onclick="refresh()">Обновить время</button>
+<nav><a href="/api/time">Время JSON</a><a href="/api/health">Статус API</a></nav></main>
+<script>
+// Браузер отображает ответ сервера. Часы компьютера не используются.
+async function refresh(){
+  const city = document.querySelector('#city');
+  const utc = document.querySelector('#utc');
+  try {
+    const response = await fetch('/api/time');
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    city.textContent = data.moscow;
+    utc.textContent = 'UTC · ' + data.utc;
+  } catch {
+    city.textContent = 'Ошибка запроса. Повторите попытку.';
+    utc.textContent = '';
+  }
+}
+refresh();
+</script></html>
