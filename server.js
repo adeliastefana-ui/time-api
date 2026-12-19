@@ -1,7 +1,7 @@
 // Встроенный модуль Node.js позволяет обойтись без сторонних пакетов.
 const http = require('node:http');
 const page = require('node:fs').readFileSync(__dirname + '/index.html');
-const version = '1.0';
+const version = '1.1';
 // На хостинге порт задаёт платформа. Дома используем порт 3000.
 const port = Number(process.env.PORT || 3000);
 const server = http.createServer((req, res) => {
